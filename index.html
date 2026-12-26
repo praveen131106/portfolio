@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praveen Kumar Nayak</title>
+<meta name="claude:search" content="A personal portfolio website for an electronics and AI engineering student. Visitors see a photo hero, key numbers, illustrated case studies with real screenshots and board photos, a live ECG trace, filterable projects, experience, skills and contact links. White, deep navy and cobalt blue design with mint highlights and a dark mode. Also called a developer portfolio, personal site or online resume.">
+<meta name="description" content="Praveen Kumar Nayak - ECE student at RGUKT Nuzvid building across the stack, from FPGA hardware and sensors to AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Colours (light value, dark value). Change these to restyle the whole site. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1c);--bg2:light-dark(#f3f5fb,#111829);--card:light-dark(#ffffff,#141c2f);--ink:light-dark(#0e1525,#eef1f8);--soft:light-dark(#4a5368,#a9b2c7);--acc:light-dark(#2f5bff,#7593ff);--accbg:light-dark(#e8edff,#1a2547);--mint:light-dark(#0f9f78,#3fd6a8);--line:light-dark(#e1e5ef,#232c43);--navy:#0b1530;--sky:#8fb0ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+a{color:var(--acc)}
+img,svg,canvas{max-width:100%;display:block}
+.band{position:relative;padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,16px)}
+.wrap{position:relative;max-width:1180px;margin:0 auto}
+.hd{font-size:clamp(32px,4.4vw,48px);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.sub{color:var(--soft);font-size:18px;max-width:60ch;margin:0 0 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--acc);background:var(--acc);color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--acc)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+nav .logo{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .logo i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;font-style:normal;color:#fff;background:var(--acc)}
+nav .links{display:flex;gap:2px}
+nav .links a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px}
+nav .links a:hover,nav .links a.on{color:var(--ink);background:var(--bg2)}
+@media(max-width:900px){nav .links{display:none}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>PK</i>Praveen Kumar Nayak</a>
+    <div class="links" id="navLinks">
+      <a href="#about">About</a><a href="#featured">Case studies</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn" id="navResume" href="Praveen_Kumar_Nayak_Resume.pdf">Resume</a>
+  </div>
+</nav>
+
+<style>
+.hero{overflow:hidden;background:var(--bg2)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hello{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--soft);font-size:14px;margin-bottom:22px}
+.hello i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 22%,transparent)}
+.hero h1{font-size:clamp(44px,6.4vw,82px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.typer{margin:20px 0 0;font:500 clamp(19px,2.1vw,24px)/1.4 "Space Grotesk",sans-serif;color:var(--soft)}
+#typed{color:var(--acc)}
+#typed::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-3px;background:var(--acc);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{margin:12px 0 0;color:var(--soft);font-size:18px;max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:var(--soft);font-size:15px}
+.hero .meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+.portrait{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:4/5}
+.portrait .tile{position:absolute;inset:6% 0 0 8%;border-radius:32px;background:linear-gradient(150deg,#2f5bff,#0b1530 85%)}
+.portrait .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.07) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.07) 23px 24px)}
+.portrait img{position:absolute;inset:0 8% 6% 0;width:92%;height:94%;object-fit:cover;object-position:50% 25%;border-radius:28px;box-shadow:0 30px 60px -28px rgba(11,21,48,.6);border:6px solid var(--card)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:min(78%,320px)}}
+</style>
+<header class="hero band" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="hello"><i></i>Open to internships and fellowships</div>
+      <h1>Praveen Kumar Nayak</h1>
+      <p class="typer">I build <span id="typed">AI agents</span></p>
+      <p class="lead">ECE student at RGUKT Nuzvid. I take ideas from FPGA hardware and sensors all the way up to LLM-powered products, and I ship them with evidence.</p>
+      <div class="cta">
+        <a class="btn" href="#featured">See my work</a>
+        <a class="btn ghost" href="https://github.com/praveen131106" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/praveen-kumar-nayak/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="meta" id="heroMeta"></div>
+    </div>
+    <div class="portrait">
+      <div class="tile"></div>
+      <img src="assets/praveen.jpg" alt="Portrait of Praveen Kumar Nayak" width="413" height="531">
+    </div>
+  </div>
+</header>
+
+<style>
+.stats{background:var(--navy);color:#eef1f8;padding:30px max(5vw,16px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stat strong{display:block;font:700 clamp(36px,4.6vw,54px)/1 "Space Grotesk",sans-serif;color:#fff}
+.stat strong em{font-style:normal;color:var(--sky)}
+.stat span{color:#a9b2c7;font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats" aria-label="Key numbers"><div class="wrap" id="facts"></div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.about p{font-size:18px;color:var(--soft);margin:0 0 18px;max-width:62ch}
+.about p b{color:var(--ink);font-weight:600}
+.focus{display:grid;gap:14px}
+.area{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card);transition:border-color .2s,transform .2s}
+.area:hover{border-color:var(--acc);transform:translateX(4px)}
+.area svg{width:44px;height:44px}
+.area h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.area p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2 class="hd">About me</h2>
+    <p class="sub">An engineer who is as comfortable with an oscilloscope probe as with a prompt.</p>
+    <div class="about"><div id="aboutText"></div><div class="focus" id="focus"></div></div>
+  </div>
+</section>
+
+<style>
+#featured{background:var(--bg2)}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(48px,7vw,88px)}
+.case:last-child{margin-bottom:0}
+.case:nth-child(even) .shot{order:2}
+.shot{position:relative;border-radius:22px;overflow:hidden;background:var(--navy);box-shadow:0 30px 60px -32px rgba(11,21,48,.55);aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.gal{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px;background:#0b1530}
+.shot.gal figure{position:relative;margin:0;border-radius:16px;overflow:hidden}
+.shot.gal figure:first-child{grid-row:span 2}
+.shot.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,21,48,.82);color:#eef1f8;font-size:12px;padding:5px 9px;border-radius:8px}
+@media(max-width:560px){.shot.gal{aspect-ratio:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.shot.gal figure:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:1/1}.shot.gal figure{aspect-ratio:4/3}}
+.shot .cap{position:absolute;left:14px;bottom:14px;background:rgba(11,21,48,.82);color:#eef1f8;font-size:13px;padding:6px 10px;border-radius:9px;backdrop-filter:blur(4px)}
+.panel{height:100%;display:grid;align-content:center;gap:10px;padding:clamp(18px,3vw,32px);background:linear-gradient(150deg,#13224d,#0b1530)}
+.panel .step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 14px;color:#eef1f8;font-size:15px}
+.panel .step i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;background:#2f5bff;color:#fff}
+.panel .step em{font-style:normal;color:var(--sky);font-size:13px}
+.case .kicker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.case .kicker span{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--accbg);color:var(--acc)}
+.case .kicker span.live{background:color-mix(in srgb,var(--mint) 15%,transparent);color:var(--mint)}
+.case h3{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.015em}
+.case .ctx{color:var(--soft);font-weight:500;margin:6px 0 14px}
+.case p{color:var(--soft);font-size:17px;margin:0 0 16px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.nums b{display:block;font:700 22px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.nums span{font-size:13px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+.case .note{font-size:13.5px;color:var(--soft);margin:-4px 0 16px}
+.lk{display:flex;flex-wrap:wrap;gap:18px;font-weight:600;font-size:15px}
+.lk a{text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.lk a:hover{text-decoration:underline}
+@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .shot{order:0}}
+@media(max-width:480px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="featured">
+  <div class="wrap">
+    <h2 class="hd">Case studies</h2>
+    <p class="sub">Four builds I'm proudest of, with real screenshots, board photos and the numbers behind them.</p>
+    <div id="cases"></div>
+  </div>
+</section>
+
+<style>
+.scope{background:var(--navy);padding:24px max(5vw,16px)}
+.scope .wrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:center}
+.scope h3{font-size:20px;font-weight:700;color:#fff}
+.scope p{margin:6px 0 0;color:#a9b2c7;font-size:15px}
+.screen{position:relative;height:120px;border-radius:14px;background:#060b18;border:1px solid #1d2a4d;overflow:hidden}
+#ecg{width:100%;height:100%}
+.bpm{position:absolute;top:8px;right:12px;font:600 13px Inter,sans-serif;color:#3fd6a8}
+@media(max-width:700px){.scope .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="scope">
+  <div class="wrap">
+    <div><h3>Live signal</h3><p>An ECG trace, the kind of beat my FPGA accelerator classifies in about 1.5 ms.</p></div>
+    <div class="screen"><canvas id="ecg" aria-hidden="true"></canvas><span class="bpm">72 BPM</span></div>
+  </div>
+</div>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--soft);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button:hover{border-color:var(--acc);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 18px 40px -24px rgba(47,91,255,.55)}
+.card .tag{align-self:flex-start;font-size:13px;color:var(--acc);background:var(--accbg);padding:3px 11px;border-radius:999px;font-weight:600}
+.card h3{font-size:21px;font-weight:700}
+.card .ctx{color:var(--soft);font-size:14px;margin-top:-6px;font-weight:500}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;color:var(--soft);background:var(--bg2);border-radius:8px;padding:3px 9px}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2 class="hd">More projects</h2>
+    <p class="sub">Embedded systems, AI agents and apps, built at hackathons, in an internship or in the lab.</p>
+    <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<style>
+#experience{background:var(--bg2)}
+.tl{position:relative;display:grid;margin-left:7px;padding-left:32px;border-left:2px solid var(--line)}
+.job{position:relative;padding-bottom:34px}
+.job::before{content:"";position:absolute;left:-41px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--acc)}
+.job .when{font-size:14px;font-weight:600;color:var(--acc)}
+.job h3{font-size:22px;font-weight:700;margin:4px 0 2px}
+.job .org{color:var(--soft);margin-bottom:8px}
+.job ul{margin:0;padding-left:18px;color:var(--soft);max-width:75ch}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2 class="hd">Experience and education</h2>
+    <p class="sub">Internships and where I study.</p>
+    <div class="tl" id="timeline"></div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.sk{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.sk h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.sk div{display:flex;flex-wrap:wrap;gap:6px}
+.sk span{font-size:14px;background:var(--bg2);border-radius:8px;padding:4px 10px;transition:background .2s,color .2s}
+.sk span:hover{background:var(--acc);color:#fff}
+.honors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.hb{border-radius:18px;padding:24px;background:var(--bg2)}
+.hb h3{font-size:22px;font-weight:700;margin-bottom:12px}
+.hb ul{margin:0;padding-left:18px;color:var(--soft)}
+.hb li{margin-bottom:8px}
+.hb li::marker{color:var(--acc)}
+.hb li b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.honors{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 class="hd">Skills and toolbox</h2>
+    <p class="sub">From Verilog to prompts.</p>
+    <div class="skills" id="skillGrid"></div>
+    <div class="honors">
+      <div class="hb"><h3>Achievements</h3><ul id="achievements"></ul></div>
+      <div class="hb"><h3>Certifications and learning</h3><ul id="certs"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--navy);color:#eef1f8;overflow:hidden}
+#contact::before{content:"";position:absolute;right:-160px;top:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(47,91,255,.45),transparent 65%)}
+#contact h2{font-size:clamp(36px,5.4vw,60px);font-weight:700;letter-spacing:-.025em;margin-bottom:12px}
+#contact p{font-size:19px;color:#a9b2c7;max-width:52ch;margin:0 0 28px}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.cl a{display:block;background:#13224d;color:#eef1f8;border:1px solid #22336a;border-radius:16px;padding:18px 20px;text-decoration:none;transition:border-color .2s,transform .2s}
+.cl a:hover{border-color:var(--sky);transform:translateY(-2px)}
+.cl small{display:block;color:#a9b2c7;font-size:13px}
+.cl span{font-weight:600;overflow-wrap:anywhere}
+footer{padding:26px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to internships, fellowships and project collaborations in AI, embedded systems and VLSI.</p>
+    <div class="cl" id="contactList"></div>
+  </div>
+</section>
+<footer id="foot">© Praveen Kumar Nayak.</footer>
+
+<script>
+{
+/* =====================================================================
+   EDIT YOUR CONTENT HERE. Everything on the page comes from this object.
+   Add, remove or reorder items; keep the same shape. No build step.
+   Images go in the assets/ folder.
+   ===================================================================== */
+const DATA = {
+  resume: "Praveen_Kumar_Nayak_Resume.pdf",
+  roles: ["AI agents", "voice assistants", "FPGA accelerators", "embedded firmware", "IoT systems", "things that work"],
+  meta: ["B.Tech ECE, RGUKT Nuzvid (2024-2028)", "Srikakulam, Andhra Pradesh"],
+  facts: [
+    { n: "13", t: "projects across AI, IoT and VLSI" },
+    { n: "6", t: "hackathons entered, 2 as team lead" },
+    { n: "2", t: "internships: Infosys Springboard, SkillSafari" },
+    { n: "2", t: "live demos you can try today" }
+  ],
+  about: [
+    "I'm a third-year <b>Electronics and Communication Engineering</b> student at RGUKT Nuzvid. I like building complete systems: sensors and firmware at one end, AI models and dashboards at the other.",
+    "Most of my recent work is with <b>LLMs and agents</b>: a conversational voice IVR built during my Infosys Springboard internship, a reconciliation agent with confidence checks, and an MCP-based learning-path agent. I design AI so it still behaves when the model is unsure.",
+    "On the hardware side I took an ECG CNN all the way to a <b>ZedBoard FPGA</b>, and I lead hardware teams at hackathons. My long-term goal is the meeting point of <b>AI and semiconductors</b>: efficient AI that runs on real hardware. I like to publish the evidence behind every number."
+  ],
+  focus: [
+    { icon: "ai", h: "AI agents and LLM apps", p: "Gemini-powered assistants, MCP tool integrations, prompts with fallbacks, confidence thresholds and audit logs." },
+    { icon: "chip", h: "Embedded and IoT", p: "ESP32 and Arduino firmware, radar and sensor bring-up over I2C/UART/ADC, MQTT, mesh networks and PID control." },
+    { icon: "wave", h: "VLSI and AI hardware", p: "Parameterized Verilog, INT8 quantization, bit-exact verification and Vivado builds on Zynq-7020." }
+  ],
+  // Case studies: img is a file in assets/ (or leave it out and give "steps" for a drawn panel).
+  cases: [
+    { title: "RTL CNN Accelerator for ECG Arrhythmia", ctx: "Individual project, VLSI Lab, RGUKT Nuzvid",
+      tags: ["VLSI and hardware", "Ran on a ZedBoard"],
+      // gallery: [image, caption] pairs. The first image is the big one.
+      gallery: [["assets/zedboard.jpg", "ZedBoard after the 200-beat run"], ["assets/zedboard_leds.jpg", "LEDs after the run"], ["assets/zedboard_setup.jpg", "Board + Vivado setup"]],
+      desc: "A parameterized INT8 Verilog accelerator for a 1-D CNN that sorts heartbeats into 5 classes under the strict inter-patient MIT-BIH split, so it is tested only on patients it never saw.",
+      nums: [["200/200", "beats matched the golden model on the board"], ["0", "mismatches in 10,000 logits (simulation)"], ["66.67 MHz", "timing met in Vivado"], ["90.18%", "DS2 accuracy, integer model"], ["6,575", "LUTs used (12.4%)"], ["1.53 ms", "per beat (computed)"]],
+      note: "Power, 0.338 W, is a Vivado estimate. Full-DS2 accuracy was measured in simulation, not on the board.",
+      links: { "GitHub": "https://github.com/praveen131106/ecg-cnn-accelerator-zynq" } },
+    { title: "GatiPramaan: the speed sign that proves it works", ctx: "Road Safety Hackathon 2027, team lead",
+      tags: ["Embedded and IoT", "Live demo"],
+      img: "assets/gatipramaan.jpg", cap: "Live demo on simulated traffic",
+      desc: "A radar speed sign that tests itself. The display switches ON and OFF on a published random timetable, a second radar 150 m into the village measures speeds again, and the software gives road engineers one verdict: keep, upgrade or keep measuring.",
+      nums: [["2", "ESP32 + 24 GHz radar units"], ["12", "automated tests passing"], ["1,000", "simulated trials per setting"]],
+      note: "I led the team and built the firmware, radar reader and tracker, and hardware design. Results so far are from simulation; road trials are planned.",
+      links: { "Live demo": "https://praveen131106.github.io/GatiPramaan/web/", "GitHub": "https://github.com/praveen131106/GatiPramaan" } },
+    { title: "Signal Box: conversational train enquiry IVR", ctx: "Infosys Springboard internship",
+      tags: ["AI and agents", "Live demo"],
+      img: "assets/ivr.jpg", cap: "Live app: speak, type or dial",
+      desc: "Turns a keypad-only phone IVR into a conversational assistant. Callers can speak, type or dial to book tickets, check PNR or live train status, cancel or ask about fares.",
+      nums: [["10+", "railway enquiry flows"], ["3", "input modes: voice, text, keypad"], ["Gemini", "intent and entity extraction"]],
+      note: "A rule-based fallback keeps every call working when the model is unsure or unavailable. Tested with Pytest and deployed on Vercel.",
+      links: { "Live demo": "https://ivr-modern.vercel.app/", "GitHub": "https://github.com/praveen131106/ivr-modern" } },
+    { title: "Financial Reconciliation Agent", ctx: "Razorpay AI Buildathon",
+      tags: ["AI and agents"],
+      steps: [["Exact match", "IDs and amounts"], ["Fuzzy and rule-based", "dates, rounding, names"], ["Gemini-assisted", "accepted only above 0.75"], ["Exception report", "for a human, with audit log"]],
+      desc: "Matches payment-gateway records against bank statements, a job finance teams usually do by hand, and never trusts the AI blindly.",
+      nums: [["4", "matching layers"], ["0.75", "AI confidence threshold"], ["94.74%", "match rate, 60-record synthetic set"]],
+      note: "",
+      links: { "GitHub": "https://github.com/praveen131106/reconciliation-agent" } }
+  ],
+  // cat must be one of: ai, embedded, app
+  projects: [
+    { cat: "ai", title: "Learning Path Generator", ctx: "Agentic AI for education",
+      desc: "Turns a goal like \"learn Python basics in 3 days\" into a day-by-day plan, finds YouTube videos and saves the plan to Google Drive or Notion through MCP tools.",
+      stack: ["Python", "Gemini", "MCP", "Streamlit"] },
+    { cat: "embedded", title: "GreenGuard", ctx: "Smart agriculture",
+      desc: "ESP32 plant-care system that reads soil moisture, temperature, humidity and light, waters automatically with safety limits, and gives LLM-based care advice on a React dashboard.",
+      stack: ["ESP32", "MQTT", "FastAPI", "MongoDB", "React"], link: "https://github.com/praveen131106/GreenGuard" },
+    { cat: "embedded", title: "Mine Subsidence Early Warning", ctx: "Smart India Hackathon, team lead",
+      desc: "ESP32 sensor nodes on a painlessMesh network measure tilt, displacement, vibration and crack width; z-score and Isolation Forest anomaly detection raise alerts on a map dashboard.",
+      stack: ["ESP32", "painlessMesh", "FastAPI", "scikit-learn"] },
+    { cat: "embedded", title: "Q-SEC Health Wearable", ctx: "National Quantum Hackathon",
+      desc: "ESP32 wearable reading heart rate (MAX30102) and skin conductance (GSR) to compute a stress score, with AES-256 encryption keyed by a simulated Kyber-1024 exchange.",
+      stack: ["ESP32", "MAX30102", "FastAPI", "React"] },
+    { cat: "embedded", title: "SENTRA Self-Balancing Robot", ctx: "Robotics",
+      desc: "Two-wheel robot that stays upright using an MPU6050 IMU over I2C and a PID control loop, with Bluetooth control, obstacle avoidance and an animated OLED face.",
+      stack: ["Arduino Uno", "MPU6050", "PID"] },
+    { cat: "ai", title: "SBI SmartAgent", ctx: "SBI Hackathon @ GFF 2026",
+      desc: "Concept and prototype for an agentic banking assistant: budgeting, fraud alerts, bill automation, product matching and multilingual voice, with a hand-off to human staff.",
+      stack: ["React", "FastAPI", "Gemini", "LangGraph"], link: "https://github.com/praveen131106/sbi" },
+    { cat: "ai", title: "Healio", ctx: "Smart India Hackathon 2025, team project",
+      desc: "AI-powered personalised medical platform with a symptom checker, doctor recommendations, disease-prediction tools and role-based logins.",
+      stack: ["AI", "Web"] },
+    { cat: "app", title: "NovaGlow AI", ctx: "Mobile app",
+      desc: "React Native photo studio with retouch sliders, background swap, object eraser and filters that work offline, with optional AI backends.",
+      stack: ["React Native", "Expo", "TypeScript", "Supabase"], link: "https://github.com/praveen131106/ai-editor-clone" },
+    { cat: "embedded", title: "Adaptive LFM Sonar Demo", ctx: "Smart India Hackathon",
+      desc: "ESP32 demo that reads simulated turbidity, depth and salinity through the 12-bit ADC and adapts linear-FM chirp parameters, shown on an OLED.",
+      stack: ["ESP32", "ADC", "OLED"] }
+  ],
+  timeline: [
+    { when: "Sep 2025 - Nov 2025", title: "Virtual Intern (AI)", org: "Infosys Springboard",
+      points: ["Built an AI-enabled conversational IVR framework with FastAPI and Gemini, with tests and a live deployment."] },
+    { when: "May 2025 - Jun 2025", title: "Technical Analysis Intern", org: "SkillSafari",
+      points: ["Prepared analytical reports and task documentation."] },
+    { when: "2024 - 2028 (expected)", title: "B.Tech, Electronics and Communication Engineering", org: "RGUKT Nuzvid",
+      points: ["Coursework: computer architecture, digital electronics, digital communication, computer networks, mathematical foundations for ML."] },
+    { when: "2022 - 2024", title: "Pre-University Course (MPC)", org: "RGUKT Nuzvid", points: [] }
+  ],
+  skills: [
+    { h: "AI and LLMs", items: ["Prompt engineering", "LLM agents", "MCP", "Gemini API", "CNNs", "INT8 quantization", "scikit-learn"] },
+    { h: "AI tools", items: ["Claude", "ChatGPT", "Google Gemini", "Google Antigravity"] },
+    { h: "Programming", items: ["Python", "C", "C++", "JavaScript", "TypeScript", "HTML/CSS"] },
+    { h: "Embedded and IoT", items: ["ESP32", "Arduino", "STM32 (basics)", "I2C", "UART", "SPI", "ADC/PWM", "MQTT"] },
+    { h: "VLSI and FPGA", items: ["Verilog HDL", "RTL design", "Icarus Verilog", "Xilinx Vivado", "Zynq-7020 / ZedBoard"] },
+    { h: "Backend and tools", items: ["FastAPI", "Streamlit", "React", "React Native", "MongoDB", "SQLite", "Git/GitHub", "Linux", "Oscilloscope"] }
+  ],
+  achievements: [
+    "<b>Team lead</b>, Road Safety Hackathon 2027: GatiPramaan",
+    "<b>Team lead</b>, Smart India Hackathon: mine-subsidence monitoring prototype",
+    "<b>Participant</b>, Smart India Hackathon 2025 (Healio), National Quantum Hackathon (Q-SEC), Razorpay AI Buildathon, SBI Hackathon @ GFF 2026"
+  ],
+  certs: [
+    "<b>NPTEL</b>: VLSI Design Flow: RTL to GDS",
+    "<b>NPTEL</b>: Hardware Modeling using Verilog (IIT Kharagpur)",
+    "<b>Infosys Springboard</b>: Virtual Internship (AI)",
+    "<b>Currently learning</b>: RTOS, STM32 drivers, Claude Code"
+  ],
+  contact: [
+    { k: "Email", v: "ppraveenkumarnayak968@gmail.com", href: "mailto:ppraveenkumarnayak968@gmail.com" },
+    { k: "Phone", v: "+91 83286 43460", href: "tel:+918328643460" },
+    { k: "GitHub", v: "github.com/praveen131106", href: "https://github.com/praveen131106" },
+    { k: "LinkedIn", v: "linkedin.com/in/praveen-kumar-nayak", href: "https://www.linkedin.com/in/praveen-kumar-nayak/" }
+  ]
+};
+/* ======================= end of editable content ======================= */
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const labels = { all: "All", ai: "AI and agents", embedded: "Embedded and IoT", app: "Apps" };
+const icons = {
+  ai: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--acc)"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="32" r="4"/><circle cx="34" cy="22" r="5" fill="currentColor"/><path d="M14 13l15 7M14 31l15-7M10 16v12"/></svg>',
+  chip: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--acc)"><rect x="11" y="11" width="22" height="22" rx="4"/><rect x="17" y="17" width="10" height="10" rx="2" fill="currentColor"/><path d="M16 5v6M22 5v6M28 5v6M16 33v6M22 33v6M28 33v6M5 16h6M5 22h6M5 28h6M33 16h6M33 22h6M33 28h6"/></svg>',
+  wave: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" style="color:var(--acc)"><path d="M3 24h9l4-10 5 20 5-26 4 16h11"/></svg>'
+};
+const linksHtml = l => Object.keys(l || {}).length ? `<div class="lk">${Object.entries(l).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k} &rarr;</a>`).join("")}</div>` : "";
+
+$("navResume").href = DATA.resume;
+$("heroMeta").innerHTML = DATA.meta.map(m => `<span>${m}</span>`).join("");
+$("facts").innerHTML = DATA.facts.map(f => `<div class="stat"><strong>${f.n}</strong><span>${f.t}</span></div>`).join("");
+$("aboutText").innerHTML = DATA.about.map(p => `<p>${p}</p>`).join("");
+$("focus").innerHTML = DATA.focus.map(f => `<div class="area">${icons[f.icon] || ""}<div><h3>${f.h}</h3><p>${f.p}</p></div></div>`).join("");
+
+$("cases").innerHTML = DATA.cases.map(c => `<article class="case">
+  ${c.gallery ? `<div class="shot gal">${c.gallery.map(g => `<figure><img src="${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join("")}</div>` : `<div class="shot">${c.img ? `<img src="${c.img}" alt="${c.cap || c.title}" loading="lazy">${c.cap ? `<span class="cap">${c.cap}</span>` : ""}`
+    : `<div class="panel">${(c.steps || []).map((s, i) => `<div class="step"><i>${i + 1}</i><span>${s[0]}</span><em>${s[1]}</em></div>`).join("")}</div>`}</div>`}
+  <div>
+    <div class="kicker">${c.tags.map(t => `<span class="${/live|board/i.test(t) ? "live" : ""}">${t}</span>`).join("")}</div>
+    <h3>${c.title}</h3><div class="ctx">${c.ctx}</div>
+    <p>${c.desc}</p>
+    <div class="nums">${c.nums.map(n => `<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div>
+    ${c.note ? `<p class="note">${c.note}</p>` : ""}
+    ${linksHtml(c.links)}
+  </div>
+</article>`).join("");
+
+const card = p => `<article class="card">
+  <span class="tag">${labels[p.cat] || p.cat}</span>
+  <h3>${p.title}</h3>${p.ctx ? `<div class="ctx">${p.ctx}</div>` : ""}
+  <p>${p.desc}</p>
+  <div class="chips">${p.stack.map(s => `<span>${s}</span>`).join("")}</div>
+  ${p.link ? linksHtml({ "GitHub": p.link }) : ""}
+</article>`;
+const cats = ["all", ...new Set(DATA.projects.map(p => p.cat))];
+let current = "all";
+try { const s = localStorage.getItem("pf-filter"); if (cats.includes(s)) current = s; } catch (e) {}
+function drawProjects() {
+  $("filters").innerHTML = cats.map(c => `<button type="button" id="f-${c}" data-c="${c}" aria-pressed="${c === current}">${labels[c] || c} (${c === "all" ? DATA.projects.length : DATA.projects.filter(p => p.cat === c).length})</button>`).join("");
+  $("projects").innerHTML = DATA.projects.filter(p => current === "all" || p.cat === current).map(card).join("");
+}
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  current = b.dataset.c;
+  try { localStorage.setItem("pf-filter", current); } catch (err) {}
+  drawProjects();
+});
+drawProjects();
+
+$("timeline").innerHTML = DATA.timeline.map(j => `<div class="job"><div class="when">${j.when}</div><h3>${j.title}</h3><div class="org">${j.org}</div>${j.points.length ? `<ul>${j.points.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div>`).join("");
+$("skillGrid").innerHTML = DATA.skills.map(s => `<div class="sk"><h3>${s.h}</h3><div>${s.items.map(i => `<span>${i}</span>`).join("")}</div></div>`).join("");
+$("achievements").innerHTML = DATA.achievements.map(a => `<li>${a}</li>`).join("");
+$("certs").innerHTML = DATA.certs.map(a => `<li>${a}</li>`).join("");
+$("contactList").innerHTML = DATA.contact.map(c => `<a href="${c.href}" target="_blank" rel="noopener"><small>${c.k}</small><span>${c.v}</span></a>`).join("");
+$("foot").textContent = `© ${new Date().getFullYear()} Praveen Kumar Nayak. Designed and built from scratch.`;
+
+/* typewriter */
+if (!calm) {
+  let r = 0, ch = DATA.roles[0].length, del = true;
+  const el = $("typed");
+  const step = () => {
+    if (del) { ch--; if (ch <= 0) { del = false; r = (r + 1) % DATA.roles.length; } }
+    else { ch++; if (ch >= DATA.roles[r].length) { del = true; el.textContent = DATA.roles[r]; return setTimeout(step, 1800); } }
+    el.textContent = DATA.roles[r].slice(0, Math.max(ch, 0)) || "\u200b";
+    setTimeout(step, del ? 45 : 85);
+  };
+  setTimeout(step, 2200);
+}
+
+/* quiet network behind the hero */
+const net = $("net"), nx = net.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+let W = 0, H = 0, pts = [], heroOn = true;
+function sizeNet() {
+  const r = net.getBoundingClientRect(); W = r.width; H = r.height;
+  net.width = W * dpr; net.height = H * dpr; nx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pts = Array.from({ length: Math.round(Math.min(55, W * H / 24000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 }));
+  if (calm) paintNet();
+}
+function paintNet() {
+  const col = getComputedStyle(document.body).getPropertyValue("--acc").trim() || "#2f5bff";
+  nx.clearRect(0, 0, W, H); nx.strokeStyle = col; nx.fillStyle = col;
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+      if (d < 130) { nx.globalAlpha = (1 - d / 130) * .22; nx.beginPath(); nx.moveTo(pts[i].x, pts[i].y); nx.lineTo(pts[j].x, pts[j].y); nx.stroke(); }
+    }
+    nx.globalAlpha = .35; nx.beginPath(); nx.arc(pts[i].x, pts[i].y, 1.6, 0, 7); nx.fill();
+  }
+  nx.globalAlpha = 1;
+}
+const netObs = new ResizeObserver(sizeNet); netObs.observe(net);
+const heroObs = new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }); heroObs.observe($("top"));
+function runNet() {
+  if (heroOn && !document.hidden) { for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; } paintNet(); }
+  requestAnimationFrame(runNet);
+}
+if (!calm) requestAnimationFrame(runNet);
+
+/* ECG trace */
+const ecg = $("ecg"), ex = ecg.getContext("2d");
+let EW = 0, EH = 0, trace = [], t = 0, scopeOn = false;
+const beat = ph => { const g = (c, w, a) => a * Math.exp(-(((ph - c) / w) ** 2)); return g(.18, .035, .12) - g(.37, .012, .14) + g(.4, .012, 1) - g(.43, .014, .28) + g(.68, .06, .3); };
+function paintEcg() {
+  ex.clearRect(0, 0, EW, EH);
+  ex.strokeStyle = "rgba(143,176,255,.08)"; ex.lineWidth = 1;
+  for (let x = 0; x < EW; x += 24) { ex.beginPath(); ex.moveTo(x, 0); ex.lineTo(x, EH); ex.stroke(); }
+  for (let y = 0; y < EH; y += 24) { ex.beginPath(); ex.moveTo(0, y); ex.lineTo(EW, y); ex.stroke(); }
+  ex.strokeStyle = "#3fd6a8"; ex.lineWidth = 2; ex.beginPath();
+  trace.forEach((v, x) => { const y = EH * .7 - v * EH * .55; x ? ex.lineTo(x, y) : ex.moveTo(x, y); });
+  ex.stroke();
+}
+function sizeEcg() { const r = ecg.getBoundingClientRect(); EW = r.width; EH = r.height; ecg.width = EW * dpr; ecg.height = EH * dpr; ex.setTransform(dpr, 0, 0, dpr, 0, 0); trace = Array.from({ length: Math.ceil(EW) }, () => { t += 72 / 60 / 180; return beat(t % 1); }); paintEcg(); }
+const ecgObs = new ResizeObserver(sizeEcg); ecgObs.observe(ecg);
+const scopeObs = new IntersectionObserver(es => { scopeOn = es[0].isIntersecting; }); scopeObs.observe(ecg);
+function runEcg() {
+  if (scopeOn && !document.hidden) { for (let k = 0; k < 2; k++) { t += 72 / 60 / 180; trace.shift(); trace.push(beat(t % 1)); } paintEcg(); }
+  requestAnimationFrame(runEcg);
+}
+if (!calm) requestAnimationFrame(runEcg);
+
+/* active section in nav */
+const navA = [...document.querySelectorAll("#navLinks a")], secs = navA.map(a => document.querySelector(a.getAttribute("href")));
+function onScroll() { let on = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) on = i; }); navA.forEach((a, i) => a.classList.toggle("on", i === on)); }
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+}
+</script>
+</body>
+</html>
